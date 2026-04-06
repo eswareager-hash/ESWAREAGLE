@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #0b0f1a;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* CANVAS BG */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(10,15,25,0.9);
+  border-bottom: 1px solid #1a2233;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.nav-title {
+  font-weight: 700;
+  color: #4da6ff;
+}
+
+.nav-tabs span {
+  margin-left: 20px;
+  cursor: pointer;
+  color: #9aa4b2;
+  transition: 0.3s;
+}
+
+.nav-tabs span:hover,
+.active-tab {
+  color: #4da6ff;
+}
+
+/* CONTAINER */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 60px 0;
+  border-bottom: 1px solid #1a2233;
+}
+
+h1 { font-size: 48px; }
+
+.tagline {
+  color: #4da6ff;
+  font-size: 20px;
+}
+
+/* TABS */
+.tab {
+  display: none;
+  animation: fade 0.5s ease;
+}
+
+.active {
+  display: block;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: translateY(10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* CARD */
+.card {
+  background: #121826;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* TEXT */
+h2 { margin-top: 20px; }
+
+p { color: #9aa4b2; }
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  background: #4da6ff;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+.btn:hover {
+  background: #3d8ce0;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #6b7280;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-title">Portfolio</div>
+  <div class="nav-tabs">
+    <span onclick="showTab('about')" class="active-tab">About</span>
+    <span onclick="showTab('education')">Education</span>
+    <span onclick="showTab('skills')">Skills</span>
+    <span onclick="showTab('projects')">Projects</span>
+    <span onclick="showTab('philosophy')">Philosophy</span>
+    <span onclick="showTab('connect')">Connect</span>
+  </div>
+</div>
+
+<div class="container">
+
+<header>
+  <h1>S. Eswar</h1>
+  <p class="tagline">Focused Growth. Execution Mindset. Building Forward.</p>
+</header>
+
+<!-- ABOUT -->
+<div id="about" class="tab active">
+  <div class="card">
+    <h2>About Me</h2>
+    <p>I am driven by execution, continuous learning, and building real-world skills.</p>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div id="education" class="tab">
+  <div class="card">
+    <h2>Education</h2>
+    <p>Academic background focused on growth and development.</p>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" class="tab">
+  <div class="card">
+    <h2>Skills</h2>
+    <p>• Problem Solving</p>
+    <p>• Analytical Thinking</p>
+    <p>• Learning & Adaptability</p>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projects" class="tab">
+  <div class="card">
+    <h2>Projects</h2>
+    <p>Building practical projects to apply real-world knowledge.</p>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<div id="philosophy" class="tab">
+  <div class="card">
+    <h2>Philosophy</h2>
+    <p>Execution > Ideas</p>
+    <p>Consistency > Motivation</p>
+  </div>
+</div>
+
+<!-- CONNECT -->
+<div id="connect" class="tab">
+  <div class="card">
+    <h2>Connect</h2>
+    <a href="https://www.linkedin.com/in/s-eswar-879b652b3" target="_blank" class="btn">
+      View LinkedIn
+    </a>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  © 2026 Portfolio
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav-tabs span').forEach(s => s.classList.remove('active-tab'));
+  event.target.classList.add('active-tab');
+}
+
+/* PARTICLE ANIMATION */
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let dots = [];
+
+for (let i = 0; i < 90; i++) {
+  dots.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    dx: (Math.random()-0.5)*0.7,
+    dy: (Math.random()-0.5)*0.7
+  });
+}
+
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  dots.forEach(dot => {
+    dot.x += dot.dx;
+    dot.y += dot.dy;
+
+    if(dot.x < 0 || dot.x > canvas.width) dot.dx *= -1;
+    if(dot.y < 0 || dot.y > canvas.height) dot.dy *= -1;
+
+    ctx.beginPath();
+    ctx.arc(dot.x, dot.y, 1.5, 0, Math.PI*2);
+    ctx.fillStyle = "rgba(77,166,255,0.8)";
+    ctx.fill();
+
+    dots.forEach(d => {
+      let dist = Math.hypot(dot.x-d.x, dot.y-d.y);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.moveTo(dot.x, dot.y);
+        ctx.lineTo(d.x, d.y);
+        ctx.strokeStyle = "rgba(77,166,255,0.08)";
+        ctx.stroke();
+      }
+    });
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.onresize = () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+};
+</script>
+
+</body>
+</html>
